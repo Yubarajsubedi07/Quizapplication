@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>World Quiz Application</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            margin:0;
+        }
+
+        .container{
+            width:700px;
+            margin:50px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        .option{
+            display:block;
+            width:100%;
+            margin:10px 0;
+            padding:12px;
+            border:none;
+            background:#007bff;
+            color:white;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        .option:hover{
+            background:#0056b3;
+        }
+
+        #score{
+            text-align:center;
+            font-size:18px;
+            margin-top:15px;
+            color:green;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>World Quiz</h1>
+
+    <h2 id="question"></h2>
+
+    <button class="option" onclick="checkAnswer(0)" id="op1"></button>
+    <button class="option" onclick="checkAnswer(1)" id="op2"></button>
+    <button class="option" onclick="checkAnswer(2)" id="op3"></button>
+    <button class="option" onclick="checkAnswer(3)" id="op4"></button>
+
+    <p id="score"></p>
+</div>
+
+<script>
+
+    const quiz = [
+
+        {question:"What is the capital of Nepal?",options:["Kathmandu","Pokhara","Butwal","Biratnagar"],answer:0},
+        {question:"What is the capital of Japan?",options:["Tokyo","Osaka","Kyoto","Nagoya"],answer:0},
+        {question:"What is the capital of South Korea?",options:["Busan","Seoul","Daegu","Incheon"],answer:1},
+        {question:"Which country has the largest population?",options:["India","China","USA","Russia"],answer:0},
+        {question:"Which is the largest ocean?",options:["Indian","Atlantic","Pacific","Arctic"],answer:2},
+        {question:"Which continent is Egypt in?",options:["Europe","Africa","Asia","Australia"],answer:1},
+        {question:"Which country is famous for the Eiffel Tower?",options:["Germany","France","Italy","Spain"],answer:1},
+        {question:"Which desert is the largest hot desert?",options:["Gobi","Sahara","Arabian","Kalahari"],answer:1},
+        {question:"What is the capital of Australia?",options:["Sydney","Melbourne","Canberra","Perth"],answer:2},
+        {question:"What is the capital of Canada?",options:["Toronto","Ottawa","Vancouver","Montreal"],answer:1},
+        {question:"Which planet is known as the Red Planet?",options:["Mars","Venus","Mercury","Jupiter"],answer:0},
+        {question:"Which country invented pizza?",options:["France","Italy","Spain","USA"],answer:1},
+        {question:"Which river is the longest?",options:["Amazon","Nile","Yangtze","Mississippi"],answer:1},
+        {question:"What is the capital of India?",options:["Mumbai","Delhi","New Delhi","Chennai"],answer:2},
+        {question:"Which country has the Great Wall?",options:["Japan","China","Korea","Mongolia"],answer:1},
+        {question:"What is the smallest continent?",options:["Europe","Australia","Africa","South America"],answer:1},
+        {question:"Which language is spoken in Brazil?",options:["Spanish","Portuguese","French","English"],answer:1},
+        {question:"Which country is known as the Land of the Rising Sun?",options:["China","Thailand","Japan","Vietnam"],answer:2},
+        {question:"How many continents are there?",options:["5","6","7","8"],answer:2},
+        {question:"Which country hosted the 2022 FIFA World Cup?",options:["Qatar","Russia","Brazil","USA"],answer:0}
+
+    ];
+
+    quiz.sort(() => Math.random() - 0.5);
+
+    let current = 0;
+    let score = 0;
+
+    function loadQuestion(){
+
+        if(current >= quiz.length){
+
+            document.querySelector(".container").innerHTML =
+                "<h1>Quiz Finished!</h1>" +
+                "<h2>Your Score: " + score + " / " + quiz.length + "</h2>" +
+                "<br><button onclick='location.reload()'>Play Again</button>";
+
+            return;
+        }
+
+        document.getElementById("question").innerText =
+            (current + 1) + ". " + quiz[current].question;
+
+        document.getElementById("op1").innerText =
+            quiz[current].options[0];
+
+        document.getElementById("op2").innerText =
+            quiz[current].options[1];
+
+        document.getElementById("op3").innerText =
+            quiz[current].options[2];
+
+        document.getElementById("op4").innerText =
+            quiz[current].options[3];
+
+        document.getElementById("score").innerText =
+            "Score: " + score;
+    }
+
+    function checkAnswer(choice){
+
+        if(choice === quiz[current].answer){
+            score++;
+        }
+
+        current++;
+        loadQuestion();
+    }
+
+    loadQuestion();
+
+</script>
+
+</body>
+</html>
